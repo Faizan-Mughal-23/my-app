@@ -4,9 +4,10 @@ import { AnimatePresence, motion } from "motion/react";
 type Props = {
   title?: string;
   children?: React.ReactNode;
+  className?: string;
 };
 
-const NavDropdown: React.FC<Props> = ({ title, children }) => {
+const NavDropdown: React.FC<Props> = ({ title, children, className }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -33,7 +34,7 @@ const NavDropdown: React.FC<Props> = ({ title, children }) => {
     <div className="relative" ref={dropdownRef}>
       <button
         type="button"
-        className="outline-none focus:outline-none flex items-center gap-2 text-white font-semibold text-sm leading-[120%] py-6 cursor-pointer"
+        className={`outline-none focus:outline-none flex items-center gap-2 font-semibold text-sm leading-[120%] py-6 cursor-pointer ${className}`}
         onClick={() => setIsOpen(!isOpen)}
       >
         <span>{title}</span>
